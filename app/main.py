@@ -1,11 +1,12 @@
 import os
-import sys
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 import socket
 import uvicorn
 from dotenv import load_dotenv
+
+from app.routers import user
 
 
 def get_variable_name(variable):
@@ -20,6 +21,10 @@ def get_variable_name(variable):
 load_dotenv()
 loc = locals()
 app = FastAPI()
+
+router_prefix = os.getenv("BASE_API", default="/api/v0")
+
+app.include_router(user.router, prefix=router_prefix)
 
 app.add_middleware(
     CORSMiddleware,
